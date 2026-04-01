@@ -17,10 +17,13 @@ Snap is a free, open-source macOS screenshot tool that does two things exception
 ### Non-Goals (v1)
 
 - Cloud sync / sharing service
-- OCR / text recognition
 - Video / GIF recording
 - Plugin system
 - Image editing beyond annotations
+
+### Future Considerations (v2+)
+
+- **OCR / text recognition** — Leverage macOS Vision framework (`VNRecognizeTextRequest`) for on-device text extraction. Fully local, no API calls. Potential differentiator.
 
 ---
 
@@ -164,9 +167,9 @@ Snap is a free, open-source macOS screenshot tool that does two things exception
 
 ## 4. Milestones
 
-### M1 — Core Capture & Annotate (MVP)
+### M1 — Core Capture
 
-**Goal:** Ship a functional screenshot + annotation tool.
+**Goal:** Ship a working screenshot capture tool (no annotation yet).
 
 | Task | Description |
 |---|---|
@@ -178,48 +181,57 @@ Snap is a free, open-source macOS screenshot tool that does two things exception
 | M1.6 | Window capture (window detection + highlight + capture) |
 | M1.7 | Fullscreen capture |
 | M1.8 | Multi-display support |
-| M1.9 | Annotation canvas (NSView + rendering pipeline) |
-| M1.10 | Annotation tools: rectangle, ellipse, arrow, line |
-| M1.11 | Annotation tools: text (inline editing) |
-| M1.12 | Annotation tools: mosaic/blur |
-| M1.13 | Annotation tools: freehand + highlighter |
-| M1.14 | Floating toolbar (SwiftUI) |
-| M1.15 | Undo/redo |
-| M1.16 | Output: clipboard + file save |
-| M1.17 | Global hotkey |
-| M1.18 | Preferences panel |
-| M1.19 | HiDPI / Retina correctness |
-| M1.20 | Comprehensive unit + UI tests |
+| M1.9 | Output: clipboard + file save |
+| M1.10 | Global hotkey |
+| M1.11 | Preferences panel |
+| M1.12 | HiDPI / Retina correctness |
+| M1.13 | Comprehensive unit + UI tests |
 
-### M2 — Scrolling Capture
+### M2 — Annotation
+
+**Goal:** Add annotation capabilities to captured screenshots.
+
+| Task | Description |
+|---|---|
+| M2.1 | Annotation canvas (NSView + rendering pipeline) |
+| M2.2 | Annotation tools: rectangle, ellipse, arrow, line |
+| M2.3 | Annotation tools: text (inline editing) |
+| M2.4 | Annotation tools: mosaic/blur |
+| M2.5 | Annotation tools: freehand + highlighter |
+| M2.6 | Floating toolbar (SwiftUI) |
+| M2.7 | Undo/redo |
+| M2.8 | Integration with capture pipeline (capture → annotate → output) |
+| M2.9 | Unit + UI tests for annotation |
+
+### M3 — Scrolling Capture
 
 **Goal:** Add long screenshot capability.
 
 | Task | Description |
 |---|---|
-| M2.1 | Scroll detection and automation (CGEvent-based scrolling) |
-| M2.2 | Frame capture during scroll |
-| M2.3 | Image stitching engine (pixel-row matching / feature alignment) |
-| M2.4 | Overlap detection and deduplication |
-| M2.5 | Scroll boundary detection (stop condition) |
-| M2.6 | UI for scroll capture mode (progress indicator, cancel) |
-| M2.7 | Edge cases: lazy-loading content, variable-height rows |
-| M2.8 | Tests for stitching accuracy |
+| M3.1 | Scroll detection and automation (CGEvent-based scrolling) |
+| M3.2 | Frame capture during scroll |
+| M3.3 | Image stitching engine (pixel-row matching / feature alignment) |
+| M3.4 | Overlap detection and deduplication |
+| M3.5 | Scroll boundary detection (stop condition) |
+| M3.6 | UI for scroll capture mode (progress indicator, cancel) |
+| M3.7 | Edge cases: lazy-loading content, variable-height rows |
+| M3.8 | Tests for stitching accuracy |
 
-### M3 — Polish & App Store
+### M4 — Polish & App Store
 
 **Goal:** Ship to App Store.
 
 | Task | Description |
 |---|---|
-| M3.1 | Pin screenshot (floating window) |
-| M3.2 | App icon & branding |
-| M3.3 | Onboarding / first-launch permission guide |
-| M3.4 | Localization (English + Chinese) |
-| M3.5 | Performance profiling & optimization |
-| M3.6 | App Store metadata, screenshots, description |
-| M3.7 | Sandbox audit & entitlements review |
-| M3.8 | App Review submission |
+| M4.1 | Pin screenshot (floating window) |
+| M4.2 | App icon & branding |
+| M4.3 | Onboarding / first-launch permission guide |
+| M4.4 | Localization (English + Chinese) |
+| M4.5 | Performance profiling & optimization |
+| M4.6 | App Store metadata, screenshots, description |
+| M4.7 | Sandbox audit & entitlements review |
+| M4.8 | App Review submission |
 
 ---
 
